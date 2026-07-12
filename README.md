@@ -1,6 +1,6 @@
-# Aangan Social V2.3
+# Aangan.in - Aangan Social V2.3
 
-Lightweight social media MVP built with plain Node.js, HTML, CSS and JavaScript.
+Aangan Social is a lightweight social media MVP built with Node.js and vanilla HTML/CSS/JS. Users create profiles, post Drops, give Sparks, write Baat comments, follow people, and get live notifications. No heavy framework, no MongoDB yet, just JSON-based storage.
 
 - App name: `Aangan`
 - Post name: `Drop`
@@ -14,7 +14,7 @@ Lightweight social media MVP built with plain Node.js, HTML, CSS and JavaScript.
 - Actionable notifications: click notification to jump to the related Drop/profile
 - PWA support: installable app with manifest and service worker
 - Click-to-open Baat: comments stay hidden until the Baat button is opened
-- Khabar nav: mobile bottom nav now uses all 5 slots
+- Khabar nav: mobile bottom nav uses all 5 slots
 - Deployment-ready: Render config, persistent data path, health check, `.gitignore`
 
 ## Data
