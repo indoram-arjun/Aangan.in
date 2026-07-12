@@ -6,7 +6,7 @@ Use:
 
 - GitHub for code storage
 - Render for Node.js hosting
-- Render persistent disk for JSON data
+- temporary JSON storage on Render free plan
 
 ## Step 1: Push code to GitHub
 
@@ -34,7 +34,7 @@ Render config:
 - Build command: `npm install`
 - Start command: `npm start`
 - Health check: `/healthz`
-- Persistent data directory: `/var/data`
+- Temporary data directory: `/tmp/aangan-data`
 
 ## Step 3: Open app
 
@@ -46,6 +46,6 @@ https://aangan-social.onrender.com
 
 ## Important
 
-This V2.3 setup still uses JSON files, but Render persistent disk keeps data safer than normal free ephemeral storage.
+This V2.3 free setup still uses JSON files. Render free plan storage is temporary, so users/posts/images can reset after redeploys or restarts.
 
-For a larger real public app, migrate storage later to MongoDB Atlas or PostgreSQL.
+For permanent public data, use a paid Render disk or migrate storage later to MongoDB Atlas/PostgreSQL.

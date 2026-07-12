@@ -15,7 +15,7 @@ Aangan Social is a lightweight social media MVP built with Node.js and vanilla H
 - PWA support: installable app with manifest and service worker
 - Click-to-open Baat: comments stay hidden until the Baat button is opened
 - Khabar nav: mobile bottom nav uses all 5 slots
-- Deployment-ready: Render config, persistent data path, health check, `.gitignore`
+- Deployment-ready: Render free-plan config, health check, `.gitignore`
 
 ## Data
 
@@ -32,10 +32,10 @@ Password plain text me save nahi hota. Backend password hash save karta hai.
 For production hosting, set:
 
 ```text
-DATA_DIR=/var/data
+DATA_DIR=/tmp/aangan-data
 ```
 
-Render persistent disk should be mounted at `/var/data`.
+Render free plan does not support persistent disks in this Blueprint. The app will run with temporary JSON storage on Render free plan. For permanent public data, use a paid Render disk or move storage to MongoDB Atlas/PostgreSQL later.
 
 ## Run
 

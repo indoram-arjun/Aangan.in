@@ -1,7 +1,7 @@
 {
   "name": "aangan-social",
   "version": "2.3.0",
-  "description": "Aangan Social V2.3 deployment-ready PWA with Render config, persistent JSON storage, live posts, follows, notifications, profiles, sparks and baat.",
+  "description": "Aangan Social V2.3 deployment-ready PWA with Render free-plan config, JSON storage, live posts, follows, notifications, profiles, sparks and baat.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
