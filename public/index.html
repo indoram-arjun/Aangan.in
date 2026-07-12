@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b85c38">
+  <meta name="description" content="Aangan Social, a warm lightweight social PWA for Drops, Spark, Baat and Kona profiles.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/aangan-logo.png">
+  <title>Aangan Social</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="auth-copy">
+        <img class="auth-logo" src="assets/aangan-logo.png" alt="Aangan logo">
+        <p class="eyebrow">Aangan Social V2</p>
+        <h1>Apna circle, apni baat.</h1>
+        <p>Login karo, Drop likho, Spark bhejo, aur Baat me connect raho.</p>
+      </div>
+
+      <div class="panel auth-panel">
+        <div class="auth-tabs" aria-label="Authentication mode">
+          <button id="showLogin" class="tab-button active" type="button">Login</button>
+          <button id="showSignup" class="tab-button" type="button">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            Email
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+          </label>
+
+          <button type="submit">Enter Aangan</button>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+          <label>
+            Name
+            <input name="name" type="text" placeholder="Your name" autocomplete="name" required>
+          </label>
+
+          <label>
+            Email
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" minlength="6" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+          </label>
+
+          <label>
+            Location
+            <input name="location" type="text" placeholder="City, state" autocomplete="address-level2" required>
+          </label>
+
+          <label>
+            Mobile Number
+            <input name="mobile" type="tel" placeholder="9876543210" autocomplete="tel" required>
+          </label>
+
+          <label class="privacy-check">
+            <input name="privacyConsent" type="checkbox" required>
+            <span>I agree that Aangan can save signup time, IP address, device type and browser info for account security.</span>
+          </label>
+
+          <button type="submit">Create Kona</button>
+        </form>
+
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="app-view hidden">
+      <header class="topbar">
+        <div class="brand-block">
+          <img class="brand-logo" src="assets/aangan-logo.png" alt="Aangan logo">
+          <div>
+            <p class="eyebrow">Aangan V2</p>
+            <h1>Live Wall</h1>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="allDropsButton" class="view-button active" type="button" data-scope-button="all">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2v8.3A1.5 1.5 0 0 1 19 21h-4.4v-5.7H9.4V21H5a1.5 1.5 0 0 1-1.5-1.5v-8.3Z"></path></svg>
+            <span>Aangan</span>
+          </button>
+          <button id="followingDropsButton" class="view-button" type="button" data-scope-button="following">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 21a6.5 6.5 0 0 1 13 0M14.5 18.5A5 5 0 0 1 21.5 21"></path></svg>
+            <span>Following</span>
+          </button>
+          <button id="myDropsButton" class="view-button" type="button" data-scope-button="mine">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm-7.5 8.3a7.5 7.5 0 0 1 15 0"></path></svg>
+            <span>Mera Kona</span>
+          </button>
+          <button id="notificationsButton" class="icon-button" type="button" aria-label="Open notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+            <span id="notificationBadge" class="notification-badge hidden">0</span>
+          </button>
+          <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="app-grid">
+        <aside class="profile-panel app-pane" data-mobile-view="profile">
+          <div class="profile-summary">
+            <img id="profileImage" class="profile-image" alt="Profile display picture">
+            <div>
+              <h2 id="profileName"></h2>
+              <p id="profileHandle" class="muted"></p>
+              <p id="profileId" class="tiny"></p>
+            </div>
+          </div>
+
+          <label class="upload-button">
+            Change DP
+            <input id="profilePictureInput" type="file" accept="image/*">
+          </label>
+
+          <form id="profileForm" class="compact-form">
+            <label>
+              Name
+              <input id="editName" name="name" type="text" required>
+            </label>
+
+            <label>
+              Handle
+              <input id="editHandle" name="handle" type="text" placeholder="arjun_01">
+            </label>
+
+            <label>
+              Location
+              <input id="editLocation" name="location" type="text" required>
+            </label>
+
+            <label>
+              Bio
+              <textarea id="editBio" name="bio" rows="3" maxlength="160" placeholder="Ek line about you"></textarea>
+            </label>
+
+            <button type="submit">Save Kona</button>
+          </form>
+
+          <p id="profileMessage" class="message" role="status"></p>
+        </aside>
+
+        <section class="feed-column">
+          <form id="dropForm" class="composer app-pane" data-mobile-view="create">
+            <div class="composer-head">
+              <img id="composerImage" class="mini-avatar" alt="Your profile picture">
+              <div>
+                <p class="eyebrow">New Drop</p>
+                <h2>What's moving today?</h2>
+              </div>
+            </div>
+
+            <textarea id="dropText" name="text" rows="4" maxlength="800" placeholder="Write a Drop for your Aangan"></textarea>
+
+            <div id="imagePreview" class="image-preview hidden"></div>
+
+            <div class="composer-actions">
+              <select id="dropMood" name="mood" aria-label="Drop mood">
+                <option value="Open">Open</option>
+                <option value="Idea">Idea</option>
+                <option value="Win">Win</option>
+                <option value="Need Help">Need Help</option>
+                <option value="Scene">Scene</option>
+              </select>
+
+              <label class="ghost-upload">
+                Add Image
+                <input id="dropImageInput" type="file" accept="image/*">
+              </label>
+
+              <button type="submit">Drop It</button>
+            </div>
+
+            <p id="dropMessage" class="message" role="status"></p>
+          </form>
+
+          <section class="feed-pane app-pane mobile-active" data-mobile-view="home">
+            <div class="feed-scope-row" aria-label="Feed scope">
+              <button class="scope-chip active" type="button" data-scope-button="all">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2v8.3A1.5 1.5 0 0 1 19 21h-4.4v-5.7H9.4V21H5a1.5 1.5 0 0 1-1.5-1.5v-8.3Z"></path></svg>
+                <span>Aangan</span>
+              </button>
+              <button class="scope-chip" type="button" data-scope-button="following">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 21a6.5 6.5 0 0 1 13 0M14.5 18.5A5 5 0 0 1 21.5 21"></path></svg>
+                <span>Following</span>
+              </button>
+              <button class="scope-chip" type="button" data-scope-button="mine">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm-7.5 8.3a7.5 7.5 0 0 1 15 0"></path></svg>
+                <span>Kona</span>
+              </button>
+            </div>
+
+            <div class="feed-tools">
+              <div>
+                <p class="eyebrow">Stream</p>
+                <h2 id="feedTitle">Aangan Drops</h2>
+              </div>
+              <span id="dropCount" class="count">0</span>
+            </div>
+
+            <div class="search-box">
+              <input id="feedSearchInput" type="search" placeholder="Search Drops, people, moods">
+              <button id="feedSearchButton" type="button">Search</button>
+            </div>
+
+            <div id="feedList" class="feed-list"></div>
+          </section>
+        </section>
+
+        <aside class="discover-panel app-pane" data-mobile-view="discover">
+          <div class="panel-heading">
+            <p class="eyebrow">Khoj</p>
+            <h2>People</h2>
+          </div>
+
+          <div class="search-box single">
+            <input id="userSearchInput" type="search" placeholder="Search people">
+          </div>
+
+          <div id="userList" class="user-list"></div>
+        </aside>
+      </div>
+
+      <section id="publicProfileOverlay" class="profile-overlay hidden" aria-label="Public profile preview">
+        <div class="profile-sheet">
+          <button id="closePublicProfile" class="sheet-close" type="button" aria-label="Close profile">Close</button>
+          <div id="publicProfileContent"></div>
+        </div>
+      </section>
+
+      <section id="notificationsOverlay" class="profile-overlay hidden" aria-label="Notifications">
+        <div class="profile-sheet notifications-sheet">
+          <button id="closeNotifications" class="sheet-close" type="button" aria-label="Close notifications">Close</button>
+          <div class="panel-heading">
+            <p class="eyebrow">Sunehri Khabar</p>
+            <h2>Notifications</h2>
+          </div>
+          <div id="notificationsList" class="notifications-list"></div>
+        </div>
+      </section>
+
+      <nav class="mobile-nav" aria-label="Aangan mobile navigation">
+        <button class="mobile-nav-button active" type="button" data-nav-view="home" aria-label="Open Aangan home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 11.2 12 4l8.5 7.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-4.4v-5.7H9.4V21H5a1.5 1.5 0 0 1-1.5-1.5v-8.3Z"></path>
+          </svg>
+          <span>Aangan</span>
+        </button>
+
+        <button class="mobile-nav-button" type="button" data-nav-view="discover" aria-label="Open people search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Zm5.2-2.1 4.5 4.5"></path>
+          </svg>
+          <span>Khoj</span>
+        </button>
+
+        <button class="mobile-nav-button nav-create" type="button" data-nav-view="create" aria-label="Create a Drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Drop</span>
+        </button>
+
+        <button class="mobile-nav-button" type="button" data-nav-view="profile" aria-label="Open profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm-7.5 8.3a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+          <span>Kona</span>
+        </button>
+
+        <button id="mobileNotificationsButton" class="mobile-nav-button" type="button" aria-label="Open notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+          </svg>
+          <span>Khabar</span>
+          <span id="mobileNotificationBadge" class="notification-badge hidden">0</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

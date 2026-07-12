@@ -1,0 +1,25 @@
+{
+  "name": "Aangan Social",
+  "short_name": "Aangan",
+  "description": "A warm lightweight social app for Drops, Spark, Baat and Kona profiles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf3e9",
+  "theme_color": "#b85c38",
+  "icons": [
+    {
+      "src": "/assets/aangan-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/aangan-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

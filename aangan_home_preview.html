@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aangan Home Preview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: Inter, Arial, sans-serif;
+      color: #241b16;
+      background: #eadfd4;
+    }
+
+    .phone {
+      width: 380px;
+      height: 820px;
+      border: 12px solid #fffaf4;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #fbf3e9;
+      box-shadow: 0 28px 70px rgba(74, 42, 20, 0.22);
+    }
+
+    .screen {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid #ead7c5;
+      background: rgba(255, 248, 239, 0.96);
+    }
+
+    .brand {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand span {
+      color: #b85c38;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .icon-row {
+      display: flex;
+      gap: 14px;
+      color: #7a6a60;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2;
+    }
+
+    .feed {
+      padding: 14px 12px 18px;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid #ead7c5;
+      border-radius: 12px;
+      color: #7a6a60;
+      background: #fff8ef;
+      font-size: 13px;
+    }
+
+    .drop {
+      border: 1px solid #dfbea3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 14px 30px rgba(74, 42, 20, 0.08);
+    }
+
+    .drop::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: #d96f4c;
+    }
+
+    .drop-body {
+      padding: 13px;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #4a1b0c;
+      background: #f0997b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .avatar.green {
+      color: #04342c;
+      background: #70c5a1;
+    }
+
+    .author div {
+      display: grid;
+      gap: 2px;
+    }
+
+    .author strong {
+      font-size: 14px;
+    }
+
+    .author span {
+      color: #7a6a60;
+      font-size: 12px;
+    }
+
+    .text {
+      margin: 0;
+      color: #3a251c;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .photo {
+      height: 155px;
+      margin-top: 10px;
+      border: 1px solid #ead7c5;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #b85c38;
+      background: #fff8ef;
+    }
+
+    .actions {
+      display: flex;
+      gap: 18px;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid #ead7c5;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .actions span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #7a6a60;
+    }
+
+    .actions .spark {
+      color: #854f0b;
+    }
+
+    .nav {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 10px 8px 12px;
+      border-top: 1px solid #ead7c5;
+      background: rgba(255, 248, 239, 0.98);
+    }
+
+    .nav-item {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      color: #7a6a60;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .nav-item.active {
+      color: #8f3d20;
+    }
+
+    .nav-drop {
+      width: 54px;
+      height: 54px;
+      margin-top: -28px;
+      justify-self: center;
+      border: 3px solid #fff8ef;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #4a2a04;
+      background: #ef9f27;
+      box-shadow: 0 12px 24px rgba(133, 79, 11, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="screen">
+      <header class="topbar">
+        <div class="brand">
+          <span>Aangan</span>
+          <strong>Live wall</strong>
+        </div>
+        <div class="icon-row">
+          <svg viewBox="0 0 24 24"><path d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Zm5.2-2.1 4.5 4.5"></path></svg>
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+        </div>
+      </header>
+
+      <main class="feed">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><path d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Zm5.2-2.1 4.5 4.5"></path></svg>
+          Search Drops, people, moods
+        </div>
+
+        <article class="drop">
+          <div class="drop-body">
+            <div class="author">
+              <div class="avatar">RK</div>
+              <div>
+                <strong>Riya Kapoor</strong>
+                <span>@riya_k - Ballabgarh - 2h</span>
+              </div>
+            </div>
+            <p class="text">Shaam ki chai aur pehli baarish - is saal ka best combo.</p>
+            <div class="photo">
+              <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"></path><path d="m4 16 4-4 4 4 2-2 6 6"></path><path d="M15 8h.01"></path></svg>
+            </div>
+            <div class="actions">
+              <span class="spark"><svg viewBox="0 0 24 24"><path d="M13.2 2.8c.4 3.2-.9 5.1-2.5 6.9-1.3 1.5-2.6 3-2.3 5.2.3 2.4 2.3 4.3 4.7 4.3 2.8 0 5-2.2 5-5 0-2.8-1.8-5.2-4.9-7.8Z"></path></svg>24 Spark</span>
+              <span><svg viewBox="0 0 24 24"><path d="M4.5 6.5A3.5 3.5 0 0 1 8 3h8a3.5 3.5 0 0 1 3.5 3.5v5A3.5 3.5 0 0 1 16 15h-4.5L6 20v-5A3.5 3.5 0 0 1 4.5 11.5v-5Z"></path></svg>6 Baat</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="drop">
+          <div class="drop-body">
+            <div class="author">
+              <div class="avatar green">AJ</div>
+              <div>
+                <strong>Arjun Jack</strong>
+                <span>@arjun - Faridabad - 5h</span>
+              </div>
+            </div>
+            <p class="text">Aaj coding session late tak chala, par bug fix ho gaya. Sukoon.</p>
+            <div class="actions">
+              <span class="spark"><svg viewBox="0 0 24 24"><path d="M13.2 2.8c.4 3.2-.9 5.1-2.5 6.9-1.3 1.5-2.6 3-2.3 5.2.3 2.4 2.3 4.3 4.7 4.3 2.8 0 5-2.2 5-5 0-2.8-1.8-5.2-4.9-7.8Z"></path></svg>11 Spark</span>
+              <span><svg viewBox="0 0 24 24"><path d="M4.5 6.5A3.5 3.5 0 0 1 8 3h8a3.5 3.5 0 0 1 3.5 3.5v5A3.5 3.5 0 0 1 16 15h-4.5L6 20v-5A3.5 3.5 0 0 1 4.5 11.5v-5Z"></path></svg>2 Baat</span>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <nav class="nav">
+        <div class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2v8.3A1.5 1.5 0 0 1 19 21h-4.4v-5.7H9.4V21H5a1.5 1.5 0 0 1-1.5-1.5v-8.3Z"></path></svg>Aangan</div>
+        <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Zm5.2-2.1 4.5 4.5"></path></svg>Khoj</div>
+        <div class="nav-drop"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></div>
+        <div class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 12.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm-7.5 8.3a7.5 7.5 0 0 1 15 0"></path></svg>Kona</div>
+        <div></div>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

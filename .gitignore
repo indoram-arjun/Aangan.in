@@ -1,0 +1,12 @@
+node_modules/
+npm-debug.log*
+.env
+.DS_Store
+Thumbs.db
+
+# Local app data. Do not push users, sessions, images, or Excel exports.
+data/
+
+# Temporary test folders
+.tmp-*/
+.tmp-*
